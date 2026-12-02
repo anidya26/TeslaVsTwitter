@@ -28,19 +28,18 @@ This wasn’t definitive—but it was compelling enough to investigate with data
 
 To structure our analysis, we defined:
 
-- **H₀:** Tweet volume has no effect on Tesla’s stock movement  
-- **H₁:** Higher tweet volume increases same-day price fluctuation
+- **H₀:** Tweet volume has no relationship with Tesla’s stock movement  
+- **H₁:** Tweet volume is related to Tesla’s stock movement
 
-We calculated **same-day fluctuation** as `(High – Low) / Previous Close` and paired it with Musk’s filtered tweet count (no retweets or replies).
+We paired Musk’s daily tweet count with Tesla’s closing price and its same-day percentage change.
 
 ---
 
-## Confirming the Relationship
+## A Mixed First Result
 
 ![Correlation matrix](images/vis2.png)
 
-We found a **statistically significant positive correlation** between tweet volume and same-day price fluctuation.  
-This means: **the more Musk tweets, the more volatile Tesla stock becomes that day**. It allowed us to confidently reject the null hypothesis.
+Tweet volume was moderately negatively correlated with Tesla’s closing price (r = −0.41, p < 0.001). But it had **no significant relationship with same-day percentage changes**: whatever link exists, it doesn’t show up as an immediate daily move. That pushed us to look for delayed effects.
 
 ---
 
@@ -48,7 +47,7 @@ This means: **the more Musk tweets, the more volatile Tesla stock becomes that d
 
 ![Lagged fluctuation table](images/vis3.png)
 
-We didn’t stop at same-day effects. To test if reactions linger, we calculated **lagged fluctuation** from Day 1 to Day 5 after each tweet.
+Next, we tested whether reactions came later. To test if reactions linger, we calculated **lagged fluctuation** from Day 1 to Day 5 after each tweet.
 
 Though Day 5 correlation was weaker visually, the structure helped us isolate patterns. This groundwork supported our pivot to **categorical analysis using tweet bins**.
 
@@ -119,7 +118,7 @@ This content escalation magnifies the emotional and market impact of tweetstorms
 
 Our findings offer a compelling narrative:
 
-- **More tweets → more same-day volatility**
+- **Tweet volume tracks lower prices, but not same-day moves**
 - **Heavier tweeting → sharper 5-day price drops**
 - **High-volume days → more ideological and political tone**
 
