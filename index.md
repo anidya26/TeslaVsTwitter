@@ -11,6 +11,8 @@ With over 150 million followers and no filter, Musk’s Twitter feed is often lo
 
 To find out, we combined financial time series analysis with natural language processing (NLP) to study how often he tweets, what he tweets, and how the market reacts.
 
+We assembled more than 5,900 of Musk’s tweets alongside a year of Tesla’s daily closing prices (July 2022–June 2023).
+
 ---
 
 ## Tweetstorms and Dips: Our First Signal
@@ -49,7 +51,7 @@ Tweet volume was moderately negatively correlated with Tesla’s same-day closin
 
 Next, we looked beyond a single day and calculated **lagged fluctuation**: the percentage price change over 1- to 5-trading-day windows.
 
-Though Day 5 correlation was weaker visually, the structure helped us isolate patterns. This groundwork supported our pivot to **categorical analysis using tweet bins**.
+The 5-day window showed the strongest correlation with tweet volume, so we carried it into a **categorical analysis using tweet bins**.
 
 ---
 
@@ -108,9 +110,9 @@ We pulled sample tweets from both ends of the spectrum:
 
 Finally, we measured **political content** using keyword tagging.  
 - On low-tweet days, 1.6% of tweets were political  
-- On high-tweet days, that doubled to nearly 3%
+- On high-tweet days, that rose to 3.0%
 
-This content escalation magnifies the emotional and market impact of tweetstorms.
+A two-proportion z-test found this difference was not statistically significant (p = 0.16), so we treat it as a suggestive pattern rather than a firm result.
 
 ---
 
@@ -120,7 +122,7 @@ Our findings offer a compelling narrative:
 
 - **Tweet volume tracks lower prices, but not same-day moves**
 - **Heavy-tweeting days → larger drops over the 5-day window**
-- **High-volume days → more ideological and political tone**
+- **High-volume days → a shift toward controversy and platform-governance topics**
 
 We don’t claim causality—but we do find consistent, meaningful relationships between Musk’s tweet behavior and market response.
 
