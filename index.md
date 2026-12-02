@@ -39,15 +39,15 @@ We paired Musk’s daily tweet count with Tesla’s closing price and its same-d
 
 ![Correlation matrix](images/vis2.png)
 
-Tweet volume was moderately negatively correlated with Tesla’s closing price (r = −0.41, p < 0.001). But it had **no significant relationship with same-day percentage changes**: whatever link exists, it doesn’t show up as an immediate daily move. That pushed us to look for delayed effects.
+Tweet volume was moderately negatively correlated with Tesla’s same-day closing price (r = −0.41, p < 0.001). But it had **no significant relationship with same-day percentage changes**: whatever link exists, it doesn’t show up as an immediate daily move. That pushed us to look at longer windows.
 
 ---
 
-## Looking Deeper: Building Lagged Reactions
+## Looking Deeper: Lagged Fluctuation
 
 ![Lagged fluctuation table](images/vis3.png)
 
-Next, we tested whether reactions came later. To test if reactions linger, we calculated **lagged fluctuation** from Day 1 to Day 5 after each tweet.
+Next, we looked beyond a single day and calculated **lagged fluctuation**: the percentage price change over 1- to 5-trading-day windows.
 
 Though Day 5 correlation was weaker visually, the structure helped us isolate patterns. This groundwork supported our pivot to **categorical analysis using tweet bins**.
 
@@ -69,7 +69,7 @@ This gave us cleaner comparisons for later stages—especially content and tone 
 This chart shows the **average 5-day lagged price fluctuation for each tweet bin**.  
 The message is clear:  
 - Days with low tweet volume saw **slight gains**  
-- Days with 51–60 tweets resulted in an average **–5.39% stock drop**
+- Days with 51–60 tweets averaged a **–5.39%** change over the 5-day window
 
 This shift from positive to negative sets the stage for the deeper question:  
 **Is it just the volume—or what he says that matters?**
@@ -119,7 +119,7 @@ This content escalation magnifies the emotional and market impact of tweetstorms
 Our findings offer a compelling narrative:
 
 - **Tweet volume tracks lower prices, but not same-day moves**
-- **Heavier tweeting → sharper 5-day price drops**
+- **Heavy-tweeting days → larger drops over the 5-day window**
 - **High-volume days → more ideological and political tone**
 
 We don’t claim causality—but we do find consistent, meaningful relationships between Musk’s tweet behavior and market response.
